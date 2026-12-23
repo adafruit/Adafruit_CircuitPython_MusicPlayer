@@ -33,6 +33,7 @@ autodoc_mock_imports = [
     "digitalio",
     "displayio",
     "adafruit_musicplayer.mp3_native",
+    "supervisor",
 ]
 
 autodoc_preserve_defaults = True

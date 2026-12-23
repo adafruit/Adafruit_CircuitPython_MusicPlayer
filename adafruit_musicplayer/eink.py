@@ -28,6 +28,7 @@ import time
 import bitmaptools
 import digitalio
 import displayio
+import supervisor
 
 W, H = 250, 122  # landscape, as drawn
 PW, PH = 128, 250  # panel RAM: 122 sources (16 bytes a row) x 250 gates
@@ -184,7 +185,9 @@ class EinkScreen:
     main loop and poke() on each key event."""
 
     def __init__(self, spi, config, rows=4):
-        displayio.release_displays()
+        # Release any display and its resources kept from an earlier run.
+        if supervisor.runtime.display:
+            supervisor.runtime.display.deinit()
         self.glyphs = load_font(_font_path())
         self.panel = Panel(spi, config)
         self.nrows = rows
